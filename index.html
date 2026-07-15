@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>思念如雨</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  body {
+    background: linear-gradient(180deg, #1a1a2e 0%, #16213e 40%, #0f3460 100%);
+    position: relative;
+  }
+  .rain {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .raindrop {
+    position: absolute;
+    width: 1.5px;
+    background: linear-gradient(180deg, rgba(255,255,255,0), rgba(174, 194, 224, 0.6));
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(-100px); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(100vh); opacity: 0; }
+  }
+  .center {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    z-index: 10;
+  }
+  .title {
+    font-size: clamp(48px, 12vw, 120px);
+    font-weight: 300;
+    color: #fff;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    text-shadow:
+      0 0 20px rgba(255, 255, 255, 0.3),
+      0 0 40px rgba(100, 150, 255, 0.2),
+      0 2px 10px rgba(0, 0, 0, 0.5);
+    animation: fadeInUp 2s ease-out, float 4s ease-in-out infinite 2s;
+    font-family: "STKaiti", "KaiTi", "楷体", serif;
+  }
+  .subtitle {
+    margin-top: 30px;
+    font-size: clamp(14px, 2vw, 18px);
+    color: rgba(255, 255, 255, 0.6);
+    letter-spacing: 0.5em;
+    text-indent: 0.5em;
+    animation: fadeInUp 2s ease-out 0.5s both;
+  }
+  .divider {
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+    margin: 25px auto;
+    animation: fadeIn 2s ease-out 0.8s both;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  .hint {
+    position: absolute;
+    bottom: 40px; left: 50%;
+    transform: translateX(-50%);
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 13px;
+    letter-spacing: 0.3em;
+    z-index: 10;
+    animation: fadeIn 2s ease-out 2s both, pulse 2s ease-in-out infinite 2s;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 0.8; }
+  }
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.15;
+  }
+  .glow-1 {
+    width: 300px; height: 300px;
+    background: #4a6fa5;
+    top: 20%; left: 15%;
+    animation: drift 8s ease-in-out infinite;
+  }
+  .glow-2 {
+    width: 250px; height: 250px;
+    background: #6b8fb8;
+    bottom: 25%; right: 10%;
+    animation: drift 10s ease-in-out infinite reverse;
+  }
+  @keyframes drift {
+    0%, 100% { transform: translate(0, 0); }
+    50% { transform: translate(30px, -20px); }
+  }
+</style>
+</head>
+<body>
+
+<div class="glow glow-1"></div>
+<div class="glow glow-2"></div>
+<div class="rain" id="rain"></div>
+
+<div class="center">
+  <div class="title">思念如雨</div>
+  <div class="divider"></div>
+  <div class="subtitle">落在每一个想你的夜里</div>
+</div>
+
+<div class="hint">点击进入 · Click to Enter</div>
+
+<script>
+  const rainContainer = document.getElementById('rain');
+  for (let i = 0; i < 80; i++) {
+    const drop = document.createElement('div');
+    drop.className = 'raindrop';
+    drop.style.left = Math.random() * 100 + '%';
+    drop.style.height = (20 + Math.random() * 40) + 'px';
+    drop.style.animationDuration = (0.6 + Math.random() * 0.8) + 's';
+    drop.style.animationDelay = Math.random() * 2 + 's';
+    drop.style.opacity = 0.3 + Math.random() * 0.5;
+    rainContainer.appendChild(drop);
+  }
+  document.querySelector('.hint').addEventListener('click', () => {
+    alert('后续内容开发中...');
+  });
+</script>
+
+</body>
+</html>
